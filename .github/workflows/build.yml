@@ -108,6 +108,11 @@ jobs:
         with:
           xcode-version: "16.2"
 
+      - name: Download iOS platform runtime
+        if: ${{ matrix.scheme == 'bootstrap' }}
+        run: |
+          xcodebuild -downloadPlatform iOS
+
       - name: Generate Managed.plist (managed build)
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.is_managed == true }}
         env:
@@ -181,7 +186,7 @@ jobs:
   release:
     if: github.event_name == 'push' && github.ref == 'refs/heads/release'
     needs: build
-    runs-on: macos-14
+    runs-on: macos-15
 
     steps:
       - name: Checkout repository
